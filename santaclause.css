@@ -93,7 +93,7 @@ transition:transform .2s,background .2s,border-color .2s}
   margin: 0;
   color: #fff;
   font-family: 'luckiest guy', Arial, Helvetica, sans-serif;
-  font-size: 6rem;
+  font-size: clamp(3.5rem, 12vw, 6rem);
   -webkit-text-stroke: red 2px;
   padding: 0;
 }
@@ -362,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0;font-size:14px;color:var(
   .stamp{right:8px;bottom:-18px;width:100px;height:100px;font-size: 1.5rem}
 }
 @media (prefers-reduced-motion:reduce){#snow{display:none}html{scroll-behavior:auto}}
-@media (max-width: 400px){
+@media (max-width: 860px){
   body{
     position: relative;
   }
@@ -394,10 +394,12 @@ footer{border-top:1px solid var(--line);padding:3rem 0;font-size:14px;color:var(
     backdrop-filter: blur(5px);
     border: white 1px solid;
     box-shadow: -1px 0 4px #FFBDBD;
-    padding: 1.2rem 0rem;
+    padding: 0;
   }
   .mobile-ul li:first-child{
-    margin-left: 16rem;
+    margin-left: 10rem;
+    padding: 1.5rem 2rem 0.5rem 0;
+
   }
   .wrap-nav2 ul a{
     color: #4A0101;
@@ -462,9 +464,100 @@ padding: 0.7rem 0;
 }
 }
 
-@media (min-width: 800px){
-  .mobile-nav{
-    display: none;
+
+
+/* ===== Responsive layout across screen sizes ===== */
+
+/* Desktop (861px and up): desktop menu only */
+@media (min-width: 861px){
+  .mobile-nav, .wrap-nav2{display:none}
+}
+
+/* Tablet (401px to 860px): tablet menu sits at the right, not the phone offset */
+@media (min-width: 401px) and (max-width: 860px){
+  .mobile-ul li:first-child{margin-left:auto}
+}
+
+/* Mid-size desktop (861px to 1100px): tighter how-to-buy cards and hero */
+@media (min-width: 861px) and (max-width: 1100px){
+  .steps{gap:.8rem}
+  .step{padding:1.2rem}
+  .step p{font-size:14px}
+  .hero-inner{padding:5rem 0 3.5rem}
+}
+
+/* Large desktop (1440px and up): wider content and bigger type */
+@media (min-width: 1440px){
+  :root{--wrap:min(1240px,100% - 2.5rem)}
+  .token-name{font-size:7rem}
+  h1{font-size:clamp(3.5rem,6vw,7rem)}
+  .chart{max-height:720px}
+}
+
+/* Phone (400px and below): compact type, full-width buttons, stacked labels */
+@media (max-width: 400px){
+  .token-name{font-size:3.5rem}
+  h1{font-size:2.6rem}
+  .cta .btn{width:100%}
+  .eyebrow, .first-eyebrow, .third-eyebrow{width:auto;max-width:100%}
+  .stat dd{font-size:1.4rem}
+  .stat{padding:1rem}
+  .letter{padding:1.2rem}
+  .letter p{font-size:1.15rem}
+  .letter textarea{font-size:1rem}
+  .step .n{font-size:1.8rem}
+  .stamp{width:90px;height:90px;font-size:1.2rem}
+}
+
+/* ===== Layout organisation for tablet and desktop (401px and up) ===== */
+@media (min-width: 401px){
+  /* Hero: all hero text shares one left edge inside the page container */
+  .hero-inner{align-items:flex-start;text-align:left}
+  .hero-inner div:first-child{margin-right:0}
+  .cta{justify-content:flex-start}
+  .ca{width:100%;max-width:520px}
+
+  /* Section labels: sized to their text, one consistent style */
+  .eyebrow, .first-eyebrow, .third-eyebrow{
+    width:auto;
+    padding:.3rem .9rem;
+    margin-bottom:1rem;
   }
 
+  /* Headings and body copy: comfortable reading width */
+  h2{margin-bottom:.8rem}
+  .sub{max-width:58ch}
+
+  /* Story: portrait sized to the column, text aligned beside it */
+  .story{align-items:center}
+  .portrait{max-width:520px;width:100%;justify-self:center}
+
+  /* Stats and steps: even padding */
+  .stat{padding:1.3rem 1.6rem}
+  .step{padding:1.6rem}
+}
+
+/* Tablet (401px to 860px) */
+@media (min-width: 401px) and (max-width: 860px){
+  /* Header: brand on the left, Buy button and menu on the right */
+  header{height:72px;justify-content:center}
+  .mobile-nav{justify-content:space-between;gap:1rem;padding:0 1.5rem;max-width:100%}
+  .sticky-btn{width:auto;padding:.7rem 1.4rem}
+  .menu-btn{width:2.2rem}
+
+  .stats{margin-top:-2rem}
+  .story{gap:2.5rem}
+  .portrait{max-width:440px;margin-inline:auto}
+  .stamp{right:-6px;bottom:-14px;width:110px;height:110px;font-size:1.6rem}
+
+  .chart{aspect-ratio:4/3;max-height:none}
+
+  .letter-wrap{gap:2rem}
+  .letter{max-width:560px;width:100%;margin-inline:auto}
+}
+
+@media (min-width: 701px) and (max-width: 860px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:.9rem}
+  .step{padding:1.2rem}
+  .step p{font-size:14px}
 }
