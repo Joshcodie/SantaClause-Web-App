@@ -93,7 +93,7 @@ transition:transform .2s,background .2s,border-color .2s}
   margin: 0;
   color: #fff;
   font-family: 'luckiest guy', Arial, Helvetica, sans-serif;
-  font-size: clamp(3.5rem, 12vw, 6rem);
+  font-size: clamp(4.5rem, 12vw, 6rem);
   -webkit-text-stroke: red 2px;
   padding: 0;
 }
@@ -463,6 +463,10 @@ padding: 0.7rem 0;
 #send, #rand{
   font-size: 1.01rem;
 }
+  .kicker span{
+   font-size: 10rem; 
+}
+
 }
 
 
