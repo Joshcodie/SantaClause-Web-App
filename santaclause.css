@@ -419,6 +419,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0;font-size:14px;color:var(
 .menu-btn{
   width: 2rem;
   height: auto;
+  margin-right: 0.7rem
 }
 .close-btn{
   width: 1.7rem;
@@ -428,7 +429,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0;font-size:14px;color:var(
   border-radius: 8px;
 }
 .sticky-btn span{
-  font-size: 1.1rem;
+  font-size: 0.85rem;
   
 }
 
@@ -466,19 +467,15 @@ padding: 0.7rem 0;
 
 
 
-/* ===== Responsive layout across screen sizes ===== */
 
-/* Desktop (861px and up): desktop menu only */
 @media (min-width: 861px){
   .mobile-nav, .wrap-nav2{display:none}
 }
 
-/* Tablet (401px to 860px): tablet menu sits at the right, not the phone offset */
 @media (min-width: 401px) and (max-width: 860px){
   .mobile-ul li:first-child{margin-left:auto}
 }
 
-/* Mid-size desktop (861px to 1100px): tighter how-to-buy cards and hero */
 @media (min-width: 861px) and (max-width: 1100px){
   .steps{gap:.8rem}
   .step{padding:1.2rem}
@@ -486,7 +483,6 @@ padding: 0.7rem 0;
   .hero-inner{padding:5rem 0 3.5rem}
 }
 
-/* Large desktop (1440px and up): wider content and bigger type */
 @media (min-width: 1440px){
   :root{--wrap:min(1240px,100% - 2.5rem)}
   .token-name{font-size:7rem}
@@ -494,7 +490,6 @@ padding: 0.7rem 0;
   .chart{max-height:720px}
 }
 
-/* Phone (400px and below): compact type, full-width buttons, stacked labels */
 @media (max-width: 400px){
   .token-name{font-size:3.5rem}
   h1{font-size:2.6rem}
@@ -509,37 +504,35 @@ padding: 0.7rem 0;
   .stamp{width:90px;height:90px;font-size:1.2rem}
 }
 
-/* ===== Layout organisation for tablet and desktop (401px and up) ===== */
 @media (min-width: 401px){
-  /* Hero: all hero text shares one left edge inside the page container */
+
   .hero-inner{align-items:flex-start;text-align:left}
   .hero-inner div:first-child{margin-right:0}
   .cta{justify-content:flex-start}
   .ca{width:100%;max-width:520px}
 
-  /* Section labels: sized to their text, one consistent style */
+
   .eyebrow, .first-eyebrow, .third-eyebrow{
     width:auto;
     padding:.3rem .9rem;
     margin-bottom:1rem;
   }
 
-  /* Headings and body copy: comfortable reading width */
   h2{margin-bottom:.8rem}
   .sub{max-width:58ch}
 
-  /* Story: portrait sized to the column, text aligned beside it */
+  
   .story{align-items:center}
   .portrait{max-width:520px;width:100%;justify-self:center}
 
-  /* Stats and steps: even padding */
+  
   .stat{padding:1.3rem 1.6rem}
   .step{padding:1.6rem}
 }
 
-/* Tablet (401px to 860px) */
+
 @media (min-width: 401px) and (max-width: 860px){
-  /* Header: brand on the left, Buy button and menu on the right */
+
   header{height:72px;justify-content:center}
   .mobile-nav{justify-content:space-between;gap:1rem;padding:0 1.5rem;max-width:100%}
   .sticky-btn{width:auto;padding:.7rem 1.4rem}
