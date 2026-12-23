@@ -462,4 +462,9 @@ padding: 0.7rem 0;
 }
 }
 
+@media (min-width: 800px){
+  .mobile-nav{
+    display: none;
+  }
 
+}
