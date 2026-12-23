@@ -500,8 +500,8 @@ padding: 0.7rem 0;
   .chart{max-height:720px}
 }
 
-@media (max-width: 400px){
-  .token-name{font-size:3.5rem}
+@media (max-width: 415px){
+  .token-name{font-size:5.2rem}
   h1{font-size:2.6rem}
   .cta .btn{width:100%}
   .eyebrow, .first-eyebrow, .third-eyebrow{width:auto;max-width:100%}
