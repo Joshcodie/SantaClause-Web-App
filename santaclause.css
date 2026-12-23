@@ -469,7 +469,13 @@ padding: 0.7rem 0;
 
 }
 
+@media (max-width:415px;){
+    .mobile-ul li:first-child{
+    margin-left: 3rem;
+    padding: 1.5rem 2rem 0.5rem 0;
 
+    }
+}
 
 
 @media (min-width: 861px){
